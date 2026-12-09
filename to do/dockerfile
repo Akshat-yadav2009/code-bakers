@@ -1,0 +1,12 @@
+#official image base 
+FROM pyhthon:3.9-slim
+#setup of current working directory 
+WORKDIR /app
+# taking all the reqiurements
+COPY requirements.txt .
+# setting dependencies
+RUN pip install -r requirements.txt .
+# copy the rest of code
+COPY . .
+#defining the default command to run when the container starts
+CMD ["python","app.py"]
